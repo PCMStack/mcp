@@ -65,12 +65,12 @@ Add the following to your client's MCP configuration file (`claude_desktop_confi
 
 ```json
 {
-  "mcpServers": {
-    "pcmstack": {
-      "command": "npx",
-      "args": ["-y", "@pcmstack/mcp"]
-    }
-  }
+	"mcpServers": {
+		"pcmstack": {
+			"command": "npx",
+			"args": ["-y", "@pcmstack/mcp"]
+		}
+	}
 }
 ```
 
