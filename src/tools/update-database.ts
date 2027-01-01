@@ -19,7 +19,7 @@ export function registerUpdateDatabase(server: McpServer): void {
 		{
 			title: "Update PCM database (writes a new .cdb)",
 			description:
-				"Run a single write statement (INSERT, UPDATE or DELETE) against a Pro Cycling Manager `.cdb` database and write the result to a NEW `.cdb` file. The source database is never modified: the edited database is serialized to `outputPath`, which must differ from `databasePath`. Only one data-mutating statement is allowed; SELECT, schema changes (DROP/CREATE/ALTER) and stacked statements are rejected. Use `pcm_query_database` to read, and `pcm_list_tables`/`pcm_get_table_schema` to discover tables and columns.",
+				"Run a single write statement (INSERT, UPDATE or DELETE) against a Pro Cycling Manager `.cdb` database and write the result to a NEW `.cdb` file. The source database is never modified: the edited database is serialized to `outputPath`, which must differ from `databasePath`. Only one data-mutating statement is allowed; SELECT, schema changes (DROP/CREATE/ALTER) and stacked statements are rejected. A statement that matches no row is an error and writes no file. Use `pcm_query_database` to read, and `pcm_list_tables`/`pcm_get_table_schema` to discover tables and columns.",
 			inputSchema: {
 				databasePath: z
 					.string()
@@ -32,7 +32,7 @@ export function registerUpdateDatabase(server: McpServer): void {
 				statement: z
 					.string()
 					.describe(
-						"A single write statement, e.g. `UPDATE DYN_cyclist SET gene_sprint = 80 WHERE IDcyclist = 42`",
+						"A single write statement, e.g. `UPDATE DYN_cyclist SET charac_i_sprint = 80 WHERE IDcyclist = 42`",
 					),
 			},
 			outputSchema,
@@ -56,6 +56,11 @@ export function registerUpdateDatabase(server: McpServer): void {
 					}
 
 					const rowsModified = db.getRowsModified();
+					if (rowsModified === 0) {
+						throw new Error(
+							"The statement matched no row, so no file was written. Check the WHERE clause with pcm_query_database.",
+						);
+					}
 					const written = await writeCdb(db, outputPath, file.path);
 
 					const output: z.infer<typeof outputSchema> = {

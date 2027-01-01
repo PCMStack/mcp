@@ -177,6 +177,26 @@ describe("updateDatabase", () => {
 		},
 	);
 
+	it.each(databaseFixtures)(
+		"errors and writes no file when no row matches for %s",
+		async (_name, path) => {
+			const outputPath = join(outDir, "edited.cdb");
+			const result = await mcp.callTool("pcm_update_database", {
+				databasePath: path,
+				outputPath,
+				statement:
+					"UPDATE DYN_cyclist SET charac_i_sprint = 80 WHERE IDcyclist = -1",
+			});
+
+			expect(result.isError).toBe(true);
+			expect(result.content[0]).toEqual({
+				type: "text",
+				text: expect.stringMatching(/matched no row, so no file was written/),
+			});
+			await expect(stat(outputPath)).rejects.toThrow();
+		},
+	);
+
 	describe("assertWriteStatement", () => {
 		describe("allowed statements", () => {
 			it("accepts an UPDATE", () => {
