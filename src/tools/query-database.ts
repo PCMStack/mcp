@@ -32,7 +32,7 @@ export function registerQueryDatabase(server: McpServer): void {
 				query: z
 					.string()
 					.describe(
-						"A single read-only SQL SELECT statement, e.g. `SELECT * FROM DYN_cyclist WHERE gene_sprint > 70`",
+						"A single read-only SQL SELECT statement, e.g. `SELECT * FROM DYN_cyclist WHERE charac_i_sprint > 70`",
 					),
 				limit: z
 					.number()
