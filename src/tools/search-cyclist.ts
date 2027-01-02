@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { mapRatings, ratingsColumns, ratingsSchema } from "../schemas/cyclist";
-import { getTableColumnNames, withCdb } from "../cdb";
+import { countryColumn, getTableColumnNames, withCdb } from "../cdb";
 
 const cyclistSchema = z.object({
 	id: z.number().describe("Cyclist ID (IDcyclist)"),
@@ -10,7 +10,9 @@ const cyclistSchema = z.object({
 	country: z
 		.string()
 		.nullable()
-		.describe("Country name (STA_country.gene_sz_flag), e.g. `France`"),
+		.describe(
+			"Country name (STA_country.gene_sz_flag), e.g. `France`, or its three-letter code on databases that pre-date this column",
+		),
 	...ratingsSchema.shape,
 	currentAbility: z
 		.number()
@@ -75,7 +77,7 @@ export function registerSearchCyclist(server: McpServer): void {
 						c.gene_sz_lastname,
 						${ratingsColumns(hasMediumMountain)},
 						${hasCurrentAbility ? "c.value_f_current_ability" : "NULL"} AS currentAbility,
-						co.gene_sz_flag            AS country
+						co.${countryColumn(db)}            AS country
 					FROM DYN_cyclist c
 					LEFT JOIN STA_region r   ON c.fkIDregion = r.IDregion
 					LEFT JOIN STA_country co ON r.fkIDcountry = co.IDcountry

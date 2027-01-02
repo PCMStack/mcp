@@ -13,6 +13,13 @@ export const databaseFixtures: [
 	hasMediumMountain: boolean,
 ][] = [
 	[
+		"Pro cycling manager 2014",
+		fileURLToPath(
+			new URL("../fixtures/OfficialRelease-2014.cdb", import.meta.url),
+		),
+		false,
+	],
+	[
 		"Pro cycling manager 2018",
 		fileURLToPath(
 			new URL("../fixtures/OfficialRelease-2018.cdb", import.meta.url),

@@ -30,6 +30,21 @@ describe("getTeamRoster", () => {
 		},
 	);
 
+	// The team in the snapshots above has no active contract in PCM 2014.
+	it("reads the contract end year on PCM 2014", async () => {
+		const [, path] = databaseFixtures.find(([name]) => name.includes("2014"))!;
+		const result = await mcp.callTool("pcm_get_team_roster", {
+			databasePath: path,
+			teamId: 5,
+		});
+
+		expect(result.structuredContent).toMatchObject({
+			cyclists: expect.arrayContaining([
+				expect.objectContaining({ id: 1947, contractEndYear: 2014 }),
+			]),
+		});
+	});
+
 	it("returns an error for an unknown team", async () => {
 		const result = await mcp.callTool("pcm_get_team_roster", {
 			databasePath: databaseFixtures[0][1],

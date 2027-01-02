@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { withCdb } from "../cdb";
+import { countryColumn, getTableColumnNames, withCdb } from "../cdb";
 
 const outputSchema = z.object({
 	login: z.string().describe("Player login (game_sz_login)"),
@@ -12,12 +12,15 @@ const outputSchema = z.object({
 		.describe("Current division name (STA_division.CONSTANT via fkIDdivision)"),
 	nextDivision: z
 		.string()
+		.nullable()
 		.describe(
-			"Next season division name (STA_division.CONSTANT via fkIDnextdivision)",
+			"Next season division name (STA_division.CONSTANT via fkIDnextdivision) — null when unset and on databases that pre-date this column",
 		),
 	country: z
 		.string()
-		.describe("Country name (STA_country.gene_sz_flag via fkIDcountry)"),
+		.describe(
+			"Country name (STA_country.gene_sz_flag via fkIDcountry), or its three-letter code on databases that pre-date this column",
+		),
 	evaluation: z
 		.number()
 		.describe("Team current evaluation (value_f_current_evaluation)"),
@@ -48,6 +51,10 @@ export function registerGetPlayerInfo(server: McpServer): void {
 		},
 		async ({ databasePath }) =>
 			withCdb(databasePath, (db, file) => {
+				const hasNextDivision = getTableColumnNames(db, "DYN_team").has(
+					"fkIDnextdivision",
+				);
+
 				const stmt = db.prepare(
 					`SELECT
 						u.game_sz_login AS login,
@@ -55,14 +62,14 @@ export function registerGetPlayerInfo(server: McpServer): void {
 						t.gene_sz_name AS teamName,
 						t.gene_sz_shortname AS teamShortName,
 						d.CONSTANT AS division,
-						nd.CONSTANT AS nextDivision,
-						c.gene_sz_flag AS country,
+						${hasNextDivision ? "nd.CONSTANT" : "NULL"} AS nextDivision,
+						c.${countryColumn(db)} AS country,
 						t.value_f_current_evaluation AS evaluation,
 						t.gene_sz_manager_general AS manager
 					FROM GAM_user u
 					JOIN DYN_team t ON u.fkIDteam_duplicate = t.IDteam
 					JOIN STA_division d ON t.fkIDdivision = d.IDdivision
-					JOIN STA_division nd ON t.fkIDnextdivision = nd.IDdivision
+					${hasNextDivision ? "LEFT JOIN STA_division nd ON t.fkIDnextdivision = nd.IDdivision" : ""}
 					JOIN STA_country c ON t.fkIDcountry = c.IDcountry
 					WHERE u.game_i_active = 1`,
 				);
@@ -85,7 +92,8 @@ export function registerGetPlayerInfo(server: McpServer): void {
 					teamName: String(row.teamName),
 					teamShortName: String(row.teamShortName),
 					division: String(row.division),
-					nextDivision: String(row.nextDivision),
+					nextDivision:
+						row.nextDivision != null ? String(row.nextDivision) : null,
 					country: String(row.country),
 					evaluation: Number(row.evaluation),
 					manager: String(row.manager),

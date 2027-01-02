@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { withCdb } from "../cdb";
+import { countryColumn, withCdb } from "../cdb";
 
 const teamSchema = z.object({
 	id: z.number().describe("Team ID (IDteam)"),
@@ -13,7 +13,9 @@ const teamSchema = z.object({
 	country: z
 		.string()
 		.nullable()
-		.describe("Country name (STA_country.gene_sz_flag via fkIDcountry)"),
+		.describe(
+			"Country name (STA_country.gene_sz_flag via fkIDcountry), or its three-letter code on databases that pre-date this column",
+		),
 	evaluation: z
 		.number()
 		.describe("Team current evaluation (value_f_current_evaluation)"),
@@ -65,7 +67,7 @@ export function registerSearchTeam(server: McpServer): void {
 						t.gene_sz_name AS name,
 						t.gene_sz_shortname AS shortName,
 						d.CONSTANT AS division,
-						c.gene_sz_flag AS country,
+						c.${countryColumn(db)} AS country,
 						t.value_f_current_evaluation AS evaluation,
 						t.gene_sz_manager_general AS manager
 					FROM DYN_team t
