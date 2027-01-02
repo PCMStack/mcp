@@ -101,6 +101,18 @@ export function getTableColumnNames(
 }
 
 /**
+ * `STA_country` column holding the country label.
+ *
+ * Databases that pre-date `gene_sz_flag` (PCM 2014) have no country name, only
+ * the three-letter code in `CONSTANT` (e.g. `FRA`).
+ */
+export function countryColumn(db: CdbDatabase): string {
+	return getTableColumnNames(db, "STA_country").has("gene_sz_flag")
+		? "gene_sz_flag"
+		: "CONSTANT";
+}
+
+/**
  * Open a Pro Cycling Manager `.cdb` database in memory, run `fn`, and wrap the
  * result in an MCP tool response.
  *

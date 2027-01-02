@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`getPlayerInfo > returns the active player and their team for Pro cycling manager 2014 1`] = `
+{
+  "country": "ESP",
+  "division": "GS1",
+  "evaluation": 0,
+  "login": "tester",
+  "manager": "Eusebio Unzue",
+  "nextDivision": null,
+  "teamId": 1,
+  "teamName": "Movistar Team",
+  "teamShortName": "Movistar",
+}
+`;
+
+exports[`getPlayerInfo > returns the active player and their team for Pro cycling manager 2018 1`] = `
+{
+  "country": "Spain",
+  "division": "GS1",
+  "evaluation": 0,
+  "login": "tester",
+  "manager": "Eusebio Unzue",
+  "nextDivision": null,
+  "teamId": 1,
+  "teamName": "Movistar Team",
+  "teamShortName": "Movistar",
+}
+`;
+
+exports[`getPlayerInfo > returns the active player and their team for Pro cycling manager 2019 1`] = `
+{
+  "country": "Spain",
+  "division": "GS1",
+  "evaluation": 0,
+  "login": "tester",
+  "manager": "Eusebio Unzue",
+  "nextDivision": null,
+  "teamId": 1,
+  "teamName": "Movistar Team",
+  "teamShortName": "Movistar",
+}
+`;
+
+exports[`getPlayerInfo > returns the active player and their team for Pro cycling manager 2021 1`] = `
+{
+  "country": "Spain",
+  "division": "GS1",
+  "evaluation": 0,
+  "login": "tester",
+  "manager": "Eusebio Unzue",
+  "nextDivision": null,
+  "teamId": 1,
+  "teamName": "Movistar Team",
+  "teamShortName": "Movistar",
+}
+`;
+
+exports[`getPlayerInfo > returns the active player and their team for Pro cycling manager 2025 1`] = `
+{
+  "country": "Spain",
+  "division": "GS1",
+  "evaluation": 0,
+  "login": "tester",
+  "manager": "Eusebio Unzue",
+  "nextDivision": null,
+  "teamId": 1,
+  "teamName": "Movistar Team",
+  "teamShortName": "Movistar",
+}
+`;

@@ -2,7 +2,12 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { mapRatings, ratingsColumns, ratingsSchema } from "../schemas/cyclist";
 import { ageFromYmd } from "../helpers";
-import { getGameDate, getTableColumnNames, withCdb } from "../cdb";
+import {
+	countryColumn,
+	getGameDate,
+	getTableColumnNames,
+	withCdb,
+} from "../cdb";
 
 const cyclistSchema = z.object({
 	id: z.number().describe("Cyclist ID (IDcyclist)"),
@@ -11,7 +16,9 @@ const cyclistSchema = z.object({
 	country: z
 		.string()
 		.nullable()
-		.describe("Country name (STA_country.gene_sz_flag), e.g. `France`"),
+		.describe(
+			"Country name (STA_country.gene_sz_flag), e.g. `France`, or its three-letter code on databases that pre-date this column",
+		),
 	age: z
 		.number()
 		.nullable()
@@ -124,6 +131,14 @@ export function registerGetTeamRoster(server: McpServer): void {
 				const hasCapital = columnNames.has("value_f_capital");
 				const hasMediumMountain = columnNames.has("charac_i_medium_mountain");
 
+				// PCM 2014 has no `iYearEnd`: it keeps the year in `gene_i_contract_end`.
+				const contractEndColumn = getTableColumnNames(
+					db,
+					"DYN_contract_cyclist",
+				).has("iYearEnd")
+					? "iYearEnd"
+					: "gene_i_contract_end";
+
 				const stmt = db.prepare(
 					`SELECT
 						c.IDcyclist                AS id,
@@ -133,9 +148,9 @@ export function registerGetTeamRoster(server: McpServer): void {
 						${hasCurrentAbility ? "c.value_f_current_ability" : "NULL"} AS overall,
 						${hasCapital ? "c.value_f_capital" : "NULL"} AS value,
 						tr.CONSTANT                AS type,
-						ct.iYearEnd                AS contractEndYear,
+						ct.${contractEndColumn}                AS contractEndYear,
 						ct.finan_i_period_wage     AS wage,
-						co.gene_sz_flag            AS country,
+						co.${countryColumn(db)}            AS country,
 						${ratingsColumns(hasMediumMountain)}
 					FROM DYN_cyclist c
 					LEFT JOIN STA_type_rider tr ON c.fkIDtype_rider = tr.IDtype_rider

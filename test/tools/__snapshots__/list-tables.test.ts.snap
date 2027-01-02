@@ -1,5 +1,557 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`listTables > returns every table for Pro cycling manager 2014 1`] = `
+{
+  "tableCount": 136,
+  "tables": [
+    {
+      "id": 2,
+      "name": "DYN_carac_evolution",
+    },
+    {
+      "id": 3,
+      "name": "DYN_chrono_team_time_trial",
+    },
+    {
+      "id": 4,
+      "name": "DYN_chrono_time_trial",
+    },
+    {
+      "id": 5,
+      "name": "DYN_classification_race",
+    },
+    {
+      "id": 6,
+      "name": "DYN_classification_stage",
+    },
+    {
+      "id": 7,
+      "name": "DYN_classification_track",
+    },
+    {
+      "id": 8,
+      "name": "DYN_coach",
+    },
+    {
+      "id": 9,
+      "name": "DYN_contract_cyclist",
+    },
+    {
+      "id": 10,
+      "name": "DYN_contract_cyclist_offer",
+    },
+    {
+      "id": 11,
+      "name": "DYN_cyclist",
+    },
+    {
+      "id": 12,
+      "name": "DYN_cyclist_season",
+    },
+    {
+      "id": 14,
+      "name": "DYN_equipment_selection",
+    },
+    {
+      "id": 16,
+      "name": "DYN_finance",
+    },
+    {
+      "id": 17,
+      "name": "DYN_injury",
+    },
+    {
+      "id": 18,
+      "name": "DYN_invitation_cyclist",
+    },
+    {
+      "id": 19,
+      "name": "DYN_journalist_vote",
+    },
+    {
+      "id": 20,
+      "name": "DYN_leader_program",
+    },
+    {
+      "id": 22,
+      "name": "DYN_national_team",
+    },
+    {
+      "id": 23,
+      "name": "DYN_news",
+    },
+    {
+      "id": 24,
+      "name": "DYN_news_tag",
+    },
+    {
+      "id": 25,
+      "name": "DYN_objectif",
+    },
+    {
+      "id": 26,
+      "name": "DYN_palmares",
+    },
+    {
+      "id": 27,
+      "name": "DYN_palmares_cyclist",
+    },
+    {
+      "id": 28,
+      "name": "DYN_palmares_sponsor",
+    },
+    {
+      "id": 29,
+      "name": "DYN_palmares_team",
+    },
+    {
+      "id": 30,
+      "name": "DYN_physician",
+    },
+    {
+      "id": 31,
+      "name": "DYN_race_status",
+    },
+    {
+      "id": 35,
+      "name": "DYN_ranking",
+    },
+    {
+      "id": 36,
+      "name": "DYN_scout",
+    },
+    {
+      "id": 37,
+      "name": "DYN_scout_efficiency",
+    },
+    {
+      "id": 38,
+      "name": "DYN_scout_mission",
+    },
+    {
+      "id": 39,
+      "name": "DYN_simu_feedback",
+    },
+    {
+      "id": 40,
+      "name": "DYN_sponsor",
+    },
+    {
+      "id": 41,
+      "name": "DYN_sponsor_regions",
+    },
+    {
+      "id": 42,
+      "name": "DYN_sponsor_research",
+    },
+    {
+      "id": 43,
+      "name": "DYN_sponsor_results",
+    },
+    {
+      "id": 44,
+      "name": "DYN_team",
+    },
+    {
+      "id": 45,
+      "name": "DYN_team_race",
+    },
+    {
+      "id": 46,
+      "name": "DYN_track_cyclist",
+    },
+    {
+      "id": 47,
+      "name": "DYN_track_heat",
+    },
+    {
+      "id": 48,
+      "name": "DYN_track_round",
+    },
+    {
+      "id": 49,
+      "name": "DYN_track_series",
+    },
+    {
+      "id": 50,
+      "name": "DYN_training_stage_TTT",
+    },
+    {
+      "id": 51,
+      "name": "DYN_training_stage_bonus",
+    },
+    {
+      "id": 52,
+      "name": "DYN_training_stage_booking",
+    },
+    {
+      "id": 53,
+      "name": "DYN_training_stage_charac",
+    },
+    {
+      "id": 54,
+      "name": "DYN_training_stage_recon",
+    },
+    {
+      "id": 55,
+      "name": "DYN_transfer",
+    },
+    {
+      "id": 56,
+      "name": "DYN_transfer_precontact",
+    },
+    {
+      "id": 57,
+      "name": "DYN_young_cyclist",
+    },
+    {
+      "id": 59,
+      "name": "GAM_config",
+    },
+    {
+      "id": 65,
+      "name": "GAM_user",
+    },
+    {
+      "id": 77,
+      "name": "STA_UCI_class",
+    },
+    {
+      "id": 78,
+      "name": "STA_bonus_UCI",
+    },
+    {
+      "id": 79,
+      "name": "STA_bonus_superprestige",
+    },
+    {
+      "id": 80,
+      "name": "STA_calendar",
+    },
+    {
+      "id": 81,
+      "name": "STA_classification_source",
+    },
+    {
+      "id": 82,
+      "name": "STA_classification_state",
+    },
+    {
+      "id": 83,
+      "name": "STA_classification_type",
+    },
+    {
+      "id": 84,
+      "name": "STA_climat",
+    },
+    {
+      "id": 85,
+      "name": "STA_condition_type",
+    },
+    {
+      "id": 86,
+      "name": "STA_contract_state",
+    },
+    {
+      "id": 87,
+      "name": "STA_country",
+    },
+    {
+      "id": 90,
+      "name": "STA_cyclist_future",
+    },
+    {
+      "id": 91,
+      "name": "STA_cyclist_progression",
+    },
+    {
+      "id": 92,
+      "name": "STA_cyclist_state",
+    },
+    {
+      "id": 93,
+      "name": "STA_cyclist_statut",
+    },
+    {
+      "id": 94,
+      "name": "STA_division",
+    },
+    {
+      "id": 98,
+      "name": "STA_fame",
+    },
+    {
+      "id": 99,
+      "name": "STA_filter_comparator_list",
+    },
+    {
+      "id": 100,
+      "name": "STA_filter_field",
+    },
+    {
+      "id": 101,
+      "name": "STA_filter_field_type",
+    },
+    {
+      "id": 102,
+      "name": "STA_fitness_interval",
+    },
+    {
+      "id": 103,
+      "name": "STA_fitness_program",
+    },
+    {
+      "id": 104,
+      "name": "STA_fitness_program_week",
+    },
+    {
+      "id": 107,
+      "name": "STA_handicap",
+    },
+    {
+      "id": 108,
+      "name": "STA_injury",
+    },
+    {
+      "id": 109,
+      "name": "STA_injury_label",
+    },
+    {
+      "id": 110,
+      "name": "STA_invitation_state",
+    },
+    {
+      "id": 111,
+      "name": "STA_jersey_colors",
+    },
+    {
+      "id": 112,
+      "name": "STA_journal_title",
+    },
+    {
+      "id": 113,
+      "name": "STA_journalist",
+    },
+    {
+      "id": 116,
+      "name": "STA_network_mode",
+    },
+    {
+      "id": 117,
+      "name": "STA_news_type",
+    },
+    {
+      "id": 118,
+      "name": "STA_objectif_type",
+    },
+    {
+      "id": 119,
+      "name": "STA_palmares_type",
+    },
+    {
+      "id": 120,
+      "name": "STA_program",
+    },
+    {
+      "id": 121,
+      "name": "STA_program_info",
+    },
+    {
+      "id": 122,
+      "name": "STA_race",
+    },
+    {
+      "id": 124,
+      "name": "STA_race_rules",
+    },
+    {
+      "id": 125,
+      "name": "STA_racefavorite_list",
+    },
+    {
+      "id": 126,
+      "name": "STA_ranking_item",
+    },
+    {
+      "id": 127,
+      "name": "STA_ranking_type",
+    },
+    {
+      "id": 128,
+      "name": "STA_record_type",
+    },
+    {
+      "id": 129,
+      "name": "STA_records",
+    },
+    {
+      "id": 131,
+      "name": "STA_region",
+    },
+    {
+      "id": 132,
+      "name": "STA_roster_listraces",
+    },
+    {
+      "id": 133,
+      "name": "STA_roster_type_leader",
+    },
+    {
+      "id": 134,
+      "name": "STA_simulate_order",
+    },
+    {
+      "id": 135,
+      "name": "STA_simulate_status",
+    },
+    {
+      "id": 136,
+      "name": "STA_simulate_tactic",
+    },
+    {
+      "id": 137,
+      "name": "STA_stage",
+    },
+    {
+      "id": 138,
+      "name": "STA_temperatures",
+    },
+    {
+      "id": 139,
+      "name": "STA_tga_skin",
+    },
+    {
+      "id": 142,
+      "name": "STA_training_exercise",
+    },
+    {
+      "id": 143,
+      "name": "STA_training_stages",
+    },
+    {
+      "id": 144,
+      "name": "STA_training_stages_massifs",
+    },
+    {
+      "id": 145,
+      "name": "STA_training_stages_state",
+    },
+    {
+      "id": 146,
+      "name": "STA_training_stages_type",
+    },
+    {
+      "id": 147,
+      "name": "STA_trophy_prepoints",
+    },
+    {
+      "id": 149,
+      "name": "STA_type_injury_origin",
+    },
+    {
+      "id": 150,
+      "name": "STA_type_leader",
+    },
+    {
+      "id": 151,
+      "name": "STA_type_leader_specialisation",
+    },
+    {
+      "id": 152,
+      "name": "STA_type_rider",
+    },
+    {
+      "id": 153,
+      "name": "STA_type_sprint",
+    },
+    {
+      "id": 154,
+      "name": "STA_type_tour",
+    },
+    {
+      "id": 155,
+      "name": "STA_user_state",
+    },
+    {
+      "id": 156,
+      "name": "STA_utils",
+    },
+    {
+      "id": 159,
+      "name": "SoundEvents",
+    },
+    {
+      "id": 160,
+      "name": "TMP_listform",
+    },
+    {
+      "id": 164,
+      "name": "DYN_cyclist_fitness",
+    },
+    {
+      "id": 165,
+      "name": "DYN_training_values",
+    },
+    {
+      "id": 166,
+      "name": "DYN_cyclist_objective",
+    },
+    {
+      "id": 167,
+      "name": "DYN_subsquad_config",
+    },
+    {
+      "id": 168,
+      "name": "DYN_cyclist_satisfaction",
+    },
+    {
+      "id": 169,
+      "name": "DYN_cyclist_fitness_data",
+    },
+    {
+      "id": 170,
+      "name": "GAM_career_data",
+    },
+    {
+      "id": 172,
+      "name": "STA_brand",
+    },
+    {
+      "id": 173,
+      "name": "STA_brand_type",
+    },
+    {
+      "id": 174,
+      "name": "STA_track_equipment",
+    },
+    {
+      "id": 175,
+      "name": "STA_equipment_model",
+    },
+    {
+      "id": 177,
+      "name": "DYN_equipment_techno",
+    },
+    {
+      "id": 179,
+      "name": "DYN_brand_contract",
+    },
+    {
+      "id": 180,
+      "name": "STA_equipment_template",
+    },
+    {
+      "id": 181,
+      "name": "DYN_brand_offer",
+    },
+    {
+      "id": 184,
+      "name": "DYN_transfer_table",
+    },
+  ],
+}
+`;
+
 exports[`listTables > returns every table for Pro cycling manager 2018 1`] = `
 {
   "tableCount": 150,
